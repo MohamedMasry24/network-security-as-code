@@ -1,0 +1,24 @@
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+backups/
+*.log
+.venv/
+
+# Environment files & secrets
+.env
+.env.*
+!.env.example
+
+# Device passwords, keys & credential files
+*.pem
+*.key
+*.pfx
+*.p12
+*.kdbx
+*password*
+*passwords*
+*secret*
+*secrets*
+*credentials*
