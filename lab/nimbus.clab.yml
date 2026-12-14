@@ -1,0 +1,68 @@
+name: nimbus                      # lab name; containers become clab-nimbus-<node>
+
+topology:                         # everything about the network goes under here
+  nodes:                          # the devices
+    core1:                        # device name
+      kind: arista_ceos           # type of device
+      image: ceos:latest          # Docker image i imported
+      startup-config: ../configs/core1.cfg   # boot from my saved config in Git
+
+    user1:                        # second device: a test host
+      kind: linux                 # type: plain Linux box
+      image: wbitt/network-multitool   # small Linux with ping, nc, curl, ssh
+      exec:
+        - ip addr add 10.10.10.10/24 dev eth1
+        - ip route add 10.0.0.0/8 via 10.10.10.1
+        - ip route add 203.0.113.0/24 via 10.10.10.1
+
+    guest1:
+      kind: linux
+      image: wbitt/network-multitool
+      exec:
+        - ip addr add 10.10.20.10/24 dev eth1
+        - ip route add 10.0.0.0/8 via 10.10.20.1
+        - ip route add 203.0.113.0/24 via 10.10.20.1
+
+    web1:      #vlan 30
+      kind: linux
+      image: wbitt/network-multitool
+      exec:
+        - ip addr add 10.10.30.10/24 dev eth1
+        - ip route add 10.0.0.0/8 via 10.10.30.1
+        - ip route add 203.0.113.0/24 via 10.10.30.1
+
+    db1:
+      kind: linux
+      image: wbitt/network-multitool
+      exec:
+        - ip addr add 10.10.30.20/24 dev eth1
+        - ip route add 10.0.0.0/8 via 10.10.30.1
+        - ip route add 203.0.113.0/24 via 10.10.30.1
+
+    admin1:                               # VLAN 99
+      kind: linux
+      image: wbitt/network-multitool
+      exec:
+        - ip addr add 10.10.99.10/24 dev eth1
+        - ip route add 10.0.0.0/8 via 10.10.99.1
+        - ip route add 203.0.113.0/24 via 10.10.99.1
+
+    inet1:                                # fake internet host
+      kind: linux
+      image: wbitt/network-multitool
+      exec:
+        - ip addr add 203.0.113.10/24 dev eth1
+        - ip route add 10.0.0.0/8 via 203.0.113.1
+
+    edge1:
+      kind: arista_ceos
+      image: ceos:latest
+
+  links:                                  # the cables, which interface matches to what.
+    - endpoints: ["core1:eth1", "user1:eth1"]
+    - endpoints: ["core1:eth2", "guest1:eth1"]
+    - endpoints: ["core1:eth3", "web1:eth1"]
+    - endpoints: ["core1:eth4", "db1:eth1"]
+    - endpoints: ["core1:eth5", "admin1:eth1"]
+    - endpoints: ["core1:eth6", "edge1:eth1"]
+    - endpoints: ["edge1:eth2", "inet1:eth1"]

@@ -1,0 +1,530 @@
+{
+  "name": "nimbus",
+  "type": "clab",
+  "clab": {
+    "config": {
+      "prefix": "clab",
+      "mgmt": {
+        "network": "clab",
+        "bridge": "br-270e640ac056",
+        "ipv4-subnet": "172.20.20.0/24",
+        "ipv4-gw": "172.20.20.1",
+        "ipv6-subnet": "3fff:172:20:20::/64",
+        "ipv6-gw": "3fff:172:20:20::1",
+        "external-access": true,
+        "ipam": {
+          "provider": "containerlab"
+        }
+      }
+    }
+  },
+  "ssh-pub-keys": ["ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILGyWqw9aDcfTbF5Rww8cnh0xhAJUdl68BUoRIhcttgn"],
+  "nodes": {
+    "admin1": {
+      "index": "0",
+      "shortname": "admin1",
+      "longname": "clab-nimbus-admin1",
+      "fqdn": "admin1.nimbus.io",
+      "group": "",
+      "labdir": "/home/mohamed/network-security-as-code/lab/clab-nimbus/admin1",
+      "kind": "linux",
+      "image": "wbitt/network-multitool",
+      "mgmt-net": "clab",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.7",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::7",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-270e640ac056",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/mohamed/network-security-as-code/lab/clab-nimbus/admin1",
+        "clab-node-longname": "clab-nimbus-admin1",
+        "clab-node-name": "admin1",
+        "clab-node-type": "",
+        "clab-owner": "mohamed",
+        "clab-topo-file": "/home/mohamed/network-security-as-code/lab/nimbus.clab.yml",
+        "containerlab": "nimbus"
+      },
+      "port-bindings": [
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 11443,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 1180,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 443,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 80,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "core1": {
+      "index": "1",
+      "shortname": "core1",
+      "longname": "clab-nimbus-core1",
+      "fqdn": "core1.nimbus.io",
+      "group": "",
+      "labdir": "/home/mohamed/network-security-as-code/lab/clab-nimbus/core1",
+      "kind": "arista_ceos",
+      "image": "ceos:latest",
+      "mgmt-net": "clab",
+      "mgmt-intf": "Management0",
+      "mgmt-ipv4-address": "172.20.20.8",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::8",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "00:1c:73:12:47:d2",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-270e640ac056",
+        "clab-node-group": "",
+        "clab-node-kind": "arista_ceos",
+        "clab-node-lab-dir": "/home/mohamed/network-security-as-code/lab/clab-nimbus/core1",
+        "clab-node-longname": "clab-nimbus-core1",
+        "clab-node-name": "core1",
+        "clab-node-type": "",
+        "clab-owner": "mohamed",
+        "clab-topo-file": "/home/mohamed/network-security-as-code/lab/nimbus.clab.yml",
+        "containerlab": "nimbus"
+      },
+      "port-bindings": [
+      ]
+    },
+    "db1": {
+      "index": "2",
+      "shortname": "db1",
+      "longname": "clab-nimbus-db1",
+      "fqdn": "db1.nimbus.io",
+      "group": "",
+      "labdir": "/home/mohamed/network-security-as-code/lab/clab-nimbus/db1",
+      "kind": "linux",
+      "image": "wbitt/network-multitool",
+      "mgmt-net": "clab",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.9",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::9",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-270e640ac056",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/mohamed/network-security-as-code/lab/clab-nimbus/db1",
+        "clab-node-longname": "clab-nimbus-db1",
+        "clab-node-name": "db1",
+        "clab-node-type": "",
+        "clab-owner": "mohamed",
+        "clab-topo-file": "/home/mohamed/network-security-as-code/lab/nimbus.clab.yml",
+        "containerlab": "nimbus"
+      },
+      "port-bindings": [
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 443,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 80,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 11443,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 1180,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "edge1": {
+      "index": "3",
+      "shortname": "edge1",
+      "longname": "clab-nimbus-edge1",
+      "fqdn": "edge1.nimbus.io",
+      "group": "",
+      "labdir": "/home/mohamed/network-security-as-code/lab/clab-nimbus/edge1",
+      "kind": "arista_ceos",
+      "image": "ceos:latest",
+      "mgmt-net": "clab",
+      "mgmt-intf": "Management0",
+      "mgmt-ipv4-address": "172.20.20.2",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::2",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "00:1c:73:4d:56:9a",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-270e640ac056",
+        "clab-node-group": "",
+        "clab-node-kind": "arista_ceos",
+        "clab-node-lab-dir": "/home/mohamed/network-security-as-code/lab/clab-nimbus/edge1",
+        "clab-node-longname": "clab-nimbus-edge1",
+        "clab-node-name": "edge1",
+        "clab-node-type": "",
+        "clab-owner": "mohamed",
+        "clab-topo-file": "/home/mohamed/network-security-as-code/lab/nimbus.clab.yml",
+        "containerlab": "nimbus"
+      },
+      "port-bindings": [
+      ]
+    },
+    "guest1": {
+      "index": "4",
+      "shortname": "guest1",
+      "longname": "clab-nimbus-guest1",
+      "fqdn": "guest1.nimbus.io",
+      "group": "",
+      "labdir": "/home/mohamed/network-security-as-code/lab/clab-nimbus/guest1",
+      "kind": "linux",
+      "image": "wbitt/network-multitool",
+      "mgmt-net": "clab",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.3",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::3",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-270e640ac056",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/mohamed/network-security-as-code/lab/clab-nimbus/guest1",
+        "clab-node-longname": "clab-nimbus-guest1",
+        "clab-node-name": "guest1",
+        "clab-node-type": "",
+        "clab-owner": "mohamed",
+        "clab-topo-file": "/home/mohamed/network-security-as-code/lab/nimbus.clab.yml",
+        "containerlab": "nimbus"
+      },
+      "port-bindings": [
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 11443,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 1180,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 443,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 80,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "inet1": {
+      "index": "5",
+      "shortname": "inet1",
+      "longname": "clab-nimbus-inet1",
+      "fqdn": "inet1.nimbus.io",
+      "group": "",
+      "labdir": "/home/mohamed/network-security-as-code/lab/clab-nimbus/inet1",
+      "kind": "linux",
+      "image": "wbitt/network-multitool",
+      "mgmt-net": "clab",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.4",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::4",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-270e640ac056",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/mohamed/network-security-as-code/lab/clab-nimbus/inet1",
+        "clab-node-longname": "clab-nimbus-inet1",
+        "clab-node-name": "inet1",
+        "clab-node-type": "",
+        "clab-owner": "mohamed",
+        "clab-topo-file": "/home/mohamed/network-security-as-code/lab/nimbus.clab.yml",
+        "containerlab": "nimbus"
+      },
+      "port-bindings": [
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 11443,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 1180,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 443,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 80,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "user1": {
+      "index": "6",
+      "shortname": "user1",
+      "longname": "clab-nimbus-user1",
+      "fqdn": "user1.nimbus.io",
+      "group": "",
+      "labdir": "/home/mohamed/network-security-as-code/lab/clab-nimbus/user1",
+      "kind": "linux",
+      "image": "wbitt/network-multitool",
+      "mgmt-net": "clab",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.5",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::5",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-270e640ac056",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/mohamed/network-security-as-code/lab/clab-nimbus/user1",
+        "clab-node-longname": "clab-nimbus-user1",
+        "clab-node-name": "user1",
+        "clab-node-type": "",
+        "clab-owner": "mohamed",
+        "clab-topo-file": "/home/mohamed/network-security-as-code/lab/nimbus.clab.yml",
+        "containerlab": "nimbus"
+      },
+      "port-bindings": [
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 80,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 11443,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 1180,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 443,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "web1": {
+      "index": "7",
+      "shortname": "web1",
+      "longname": "clab-nimbus-web1",
+      "fqdn": "web1.nimbus.io",
+      "group": "",
+      "labdir": "/home/mohamed/network-security-as-code/lab/clab-nimbus/web1",
+      "kind": "linux",
+      "image": "wbitt/network-multitool",
+      "mgmt-net": "clab",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.6",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::6",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-270e640ac056",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/mohamed/network-security-as-code/lab/clab-nimbus/web1",
+        "clab-node-longname": "clab-nimbus-web1",
+        "clab-node-name": "web1",
+        "clab-node-type": "",
+        "clab-owner": "mohamed",
+        "clab-topo-file": "/home/mohamed/network-security-as-code/lab/nimbus.clab.yml",
+        "containerlab": "nimbus"
+      },
+      "port-bindings": [
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 11443,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 1180,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 443,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 80,
+          "protocol": "tcp"
+        }
+      ]
+    }
+  },
+  "links": [
+    {
+      "endpoints": {
+        "a": {
+          "node": "core1",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:d9:00:76",
+          "peer": "z"
+        },
+        "z": {
+          "node": "user1",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:28:d6:ba",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "core1",
+          "interface": "eth2",
+          "mac": "aa:c1:ab:14:08:9f",
+          "peer": "z"
+        },
+        "z": {
+          "node": "guest1",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:bf:f3:a7",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "core1",
+          "interface": "eth3",
+          "mac": "aa:c1:ab:ef:54:62",
+          "peer": "z"
+        },
+        "z": {
+          "node": "web1",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:cd:2d:eb",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "core1",
+          "interface": "eth4",
+          "mac": "aa:c1:ab:5e:db:89",
+          "peer": "z"
+        },
+        "z": {
+          "node": "db1",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:0f:2c:9f",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "core1",
+          "interface": "eth5",
+          "mac": "aa:c1:ab:29:fc:c7",
+          "peer": "z"
+        },
+        "z": {
+          "node": "admin1",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:9a:df:c8",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "core1",
+          "interface": "eth6",
+          "mac": "aa:c1:ab:bf:f4:c0",
+          "peer": "z"
+        },
+        "z": {
+          "node": "edge1",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:05:05:cb",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "edge1",
+          "interface": "eth2",
+          "mac": "aa:c1:ab:36:31:e3",
+          "peer": "z"
+        },
+        "z": {
+          "node": "inet1",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:d9:76:72",
+          "peer": "a"
+        }
+      }
+    }
+  ]
+}
