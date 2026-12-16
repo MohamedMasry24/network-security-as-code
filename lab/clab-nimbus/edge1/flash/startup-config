@@ -1,9 +1,9 @@
-! Startup-config last modified at Mon Dec 14 12:01:10 2026 by root
+! Startup-config last modified at Wed Dec 16 14:48:23 2026 by root
 ! device: edge1 (cEOSLab, EOS-4.37.0F-51574443.4370F.1 (engineering build))
 !
 no aaa root
 !
-username admin privilege 15 role network-admin secret sha512 $6$YXM0vro0hgTsKmLf$hX9pv4RvDi4TRpMo.sscTqljMmusixTqXHXvX3rtpN1IlO35apWwLSOYnk39d9M6/zNOGVFa1fcENuI9M4wSO0
+username admin privilege 15 role network-admin secret sha512 $6$r8457CfATZzX6i9W$mQrPbxKo1ti8vIlrfvyoUUogYlxPcsZhX9QluLiPSWLu9G6ls.UvkUshXcWOBRs6NPEKe63Dt/QPMSxQlHIDy.
 !
 management api http-commands
    no shutdown
