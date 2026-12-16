@@ -57,6 +57,7 @@ topology:                         # everything about the network goes under here
     edge1:
       kind: arista_ceos
       image: ceos:latest
+      startup-config: ../configs/edge1.cfg
 
   links:                                  # the cables, which interface matches to what.
     - endpoints: ["core1:eth1", "user1:eth1"]

@@ -1,0 +1,58 @@
+! Startup-config last modified at Wed Dec 16 18:39:31 2026 by root
+! device: edge1 (cEOSLab, EOS-4.37.0F-51574443.4370F.1 (engineering build))
+!
+no aaa root
+!
+username admin privilege 15 role network-admin secret sha512 $6$r8457CfATZzX6i9W$mQrPbxKo1ti8vIlrfvyoUUogYlxPcsZhX9QluLiPSWLu9G6ls.UvkUshXcWOBRs6NPEKe63Dt/QPMSxQlHIDy.
+!
+management api http-commands
+   no shutdown
+!
+no service interface inactive port-id allocation disabled
+!
+service routing protocols model multi-agent
+!
+hostname edge1
+!
+spanning-tree mode mstp
+!
+system l1
+   unsupported speed action error
+   unsupported error-correction action error
+!
+management api gnmi
+   transport grpc default
+!
+management api netconf
+   transport ssh default
+!
+interface Ethernet1
+   no switchport
+   ip address 10.0.0.2/30
+!
+interface Ethernet2
+   no switchport
+   ip address 203.0.113.1/24
+!
+interface Management0
+   ip address 172.20.20.2/24
+   ipv6 address 3fff:172:20:20::2/64
+!
+ip routing
+!
+ip route 0.0.0.0/0 172.20.20.1
+!
+ipv6 route ::/0 3fff:172:20:20::1
+!
+router ospf 1
+   router-id 2.2.2.2
+   passive-interface Ethernet2
+   no passive-interface Vlan10
+   no passive-interface Vlan20
+   no passive-interface Vlan30
+   no passive-interface Vlan99
+   network 10.0.0.0/30 area 0.0.0.0
+   network 203.0.113.0/24 area 0.0.0.0
+   max-lsa 12000
+!
+end
