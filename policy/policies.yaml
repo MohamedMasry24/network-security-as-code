@@ -1,0 +1,78 @@
+- id: NO-GUEST-TO-SERVERS
+  description: Guests must not reach any server
+  type: deny_flow
+  src: 10.10.20.0/24
+  dst: 10.10.30.0/24
+
+- id: NO-USERS-SSH-TO-ROUTERS
+  description: Users cannot SSH to core1
+  type: deny_flow
+  src: 10.10.10.0/24
+  dst: 10.10.10.1/32
+  port: 22
+
+- id: NO-GUESTS-SSH-TO-ROUTERS
+  description: Guests cannot SSH to core1
+  type: deny_flow
+  src: 10.10.20.0/24
+  dst: 10.10.20.1/32
+  port: 22
+
+- id: NO-USERS-SSH-TO-EDGE1
+  description: Users cannot SSH to edge1
+  type: deny_flow
+  src: 10.10.10.0/24
+  dst: 10.0.0.2/32
+  port: 22
+
+- id: NO-INTERNET-TO-DB
+  description: The internet must not reach the database port
+  type: deny_flow
+  src: 203.0.113.0/24
+  dst: 10.10.30.20/32
+  port: 5432
+
+- id: NO-TELNET
+  description: Telnet management must be disabled on all routers
+  type: config_absent
+  devices: [core1, edge1]
+  pattern: management telnet
+  bad_line: no shutdown
+
+- id: NO-DEFAULT-SNMP
+  description: Default SNMP community is not allowed
+  type: config_absent
+  devices: [edge1]
+  bad_line: snmp-server community public
+
+- id: NO-SHADOWED-ACL-LINES
+  description: No ACL line may be unreachable (shadowed by an earlier line)
+  type: acl_hygiene
+
+- id: USERS-TO-WEB-443
+  description: Users can reach web1 on 443
+  type: allow_flow
+  src: 10.10.10.0/24
+  dst: 10.10.30.10/32
+  port: 443
+
+- id: INTERNET-TO-WEB-443
+  description: Internet can reach web1 on 443
+  type: allow_flow
+  src: 203.0.113.0/24
+  dst: 10.10.30.10/32
+  port: 443
+
+- id: ADMIN-SSH-TO-CORE1
+  description: Mgmt host can SSH to core1
+  type: allow_flow
+  src: 10.10.99.10/32
+  dst: 10.10.99.1/32
+  port: 22
+
+- id: ADMIN-SSH-TO-EDGE1
+  description: Mgmt host can SSH to edge1
+  type: allow_flow
+  src: 10.10.99.10/32
+  dst: 10.0.0.2/32
+  port: 22
