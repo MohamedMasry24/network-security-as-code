@@ -215,4 +215,68 @@ DAY2:
   <img width="337" height="341" alt="image" src="https://github.com/user-attachments/assets/fd7a47ca-534b-4548-abbc-c643a89d9d5b" />
 
   now the entire topology is ready for phase 2
-  
+
+
+
+  Day 3 :
+
+  I finished Phase 2 :
+ In Phase 2 im supposed to Plant the Problems so that later on we see batfish policies in action.
+
+-Guests can reach the Servers VLAN (no filtering between VLANs) . #done on core1
+
+-
+
+-enabled telnet on the core switch using the following commands :     #done on 
+#core1(config)#management telnet
+#core1(config-mgmt-telnet)#no shutdown
+then i used "show mangement telnet" to check if its on.
+and here is the confirmation : 
+
+<img width="305" height="83" alt="image" src="https://github.com/user-attachments/assets/5cdeea51-fc3a-452b-8a27-656ca5c99acb" />
+
+-Then i enabled SNMP community public on the switch 
+how is it insecure ? 
+Ans : because its an old type of SNMP , and the only secure type is SNMPv3
+
+<img width="355" height="214" alt="image" src="https://github.com/user-attachments/assets/b1366c37-a648-4cae-a14b-cbfe2592c4c9" />
+
+-made Edge ACL lets the internet reach db1 on 5432
+-A broad permit line placed above a deny line, so the deny can never match (shadowed rule)
+
+
+<img width="420" height="217" alt="image" src="https://github.com/user-attachments/assets/f8b6e85a-283b-4de4-9990-6e007e9689e8" />
+
+
+and for the other lines in the ACL , they are lines that must stay allowed like the lines for : 
+*Users reach web1 on 443 : Your fixes must not break the business
+*Internet reaches web1 on 443 : The public website must stay up
+*admin1 SSHs to core1 and edge1 : Admins must keep access
+
+
+Then we made some tests : 
+
+-From user1: SSH to core1 : Login prompt appears 
+
+<img width="839" height="93" alt="image" src="https://github.com/user-attachments/assets/9246c057-0c3c-4a57-8479-aa436893399b" />
+
+-From guest1: nc -zv to db1 port 5432. The expected result is supposed to be it Connects which is (bad, proves P1)
+
+<img width="976" height="223" alt="image" src="https://github.com/user-attachments/assets/838be0eb-41df-4278-8417-bab912a33c70" />
+
+-From inet1: nc -zv to db1 port 5432 : Connects
+
+<img width="846" height="64" alt="image" src="https://github.com/user-attachments/assets/f7e6562d-f14b-42ef-8c60-1937d1e9ed42" />
+
+-From admin1: telnet core1 . Prompt appears
+
+<img width="880" height="151" alt="image" src="https://github.com/user-attachments/assets/aefa3821-d2f4-4e66-9321-06f4d8a15b95" />
+
+And that was all for Phase 2. 
+
+
+
+
+
+
+
