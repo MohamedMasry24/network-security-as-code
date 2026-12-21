@@ -35,7 +35,7 @@ def test_deny_flow(bf, rule):
 
 
     result = bf.q.reachability(pathConstraints=path, headers=headers).answer().frame()
-    assert len(result) == 0, f"{rule['id']} is violated:\n{result}"
+    assert len(result) == 0, f"{rule['id']} is violated:\n{result.to_string()}"
 
 
 ALLOW_RULES = []
