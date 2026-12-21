@@ -3,6 +3,8 @@
   type: deny_flow
   src: 10.10.20.0/24
   dst: 10.10.30.0/24
+  start: "@enter(core1[Vlan20])"
+
 
 - id: NO-USERS-SSH-TO-ROUTERS
   description: Users cannot SSH to core1
@@ -10,6 +12,7 @@
   src: 10.10.10.0/24
   dst: 10.10.10.1/32
   port: 22
+  start: "@enter(core1[Vlan10])"
 
 - id: NO-GUESTS-SSH-TO-ROUTERS
   description: Guests cannot SSH to core1
@@ -17,6 +20,7 @@
   src: 10.10.20.0/24
   dst: 10.10.20.1/32
   port: 22
+  start: "@enter(core1[Vlan20])"
 
 - id: NO-USERS-SSH-TO-EDGE1
   description: Users cannot SSH to edge1
@@ -24,6 +28,7 @@
   src: 10.10.10.0/24
   dst: 10.0.0.2/32
   port: 22
+  start: "@enter(core1[Vlan10])"
 
 - id: NO-INTERNET-TO-DB
   description: The internet must not reach the database port
@@ -31,6 +36,7 @@
   src: 203.0.113.0/24
   dst: 10.10.30.20/32
   port: 5432
+  start: "@enter(edge1[Ethernet2])"
 
 - id: NO-TELNET
   description: Telnet management must be disabled on all routers
@@ -55,6 +61,7 @@
   src: 10.10.10.0/24
   dst: 10.10.30.10/32
   port: 443
+  start: "@enter(core1[Vlan10])"
 
 - id: INTERNET-TO-WEB-443
   description: Internet can reach web1 on 443
@@ -62,6 +69,7 @@
   src: 203.0.113.0/24
   dst: 10.10.30.10/32
   port: 443
+  start: "@enter(edge1[Ethernet2])"
 
 - id: ADMIN-SSH-TO-CORE1
   description: Mgmt host can SSH to core1
@@ -69,6 +77,7 @@
   src: 10.10.99.10/32
   dst: 10.10.99.1/32
   port: 22
+  start: "@enter(core1[Vlan99])"
 
 - id: ADMIN-SSH-TO-EDGE1
   description: Mgmt host can SSH to edge1
@@ -76,3 +85,7 @@
   src: 10.10.99.10/32
   dst: 10.0.0.2/32
   port: 22
+  start: "@enter(core1[Vlan99])"
+
+
+  
