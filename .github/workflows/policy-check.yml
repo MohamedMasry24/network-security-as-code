@@ -1,28 +1,28 @@
 name: policy-check
 
 on:
-  pull_request:    # on every pull request it will branch to main 
+  pull_request:    # runs on every pull request into main
     branches: [main]
 
-jobs:  
-  test:    
-    runs-on: ubuntu-latest   # it runs on linux 
-    services: 
-     batfish:
-      image: batfish/allinone
-      ports:  # batfish will operate on port 9996 
-      - 9996:9996
+jobs:
+  test:
+    runs-on: ubuntu-latest   # it runs on linux
+    services:
+      batfish:
+        image: batfish/allinone
+        ports:  # batfish will operate on port 9996
+          - 9996:9996
 
-    steps: 
-      - name: get my code   # we need my repo 
-        uses: action/checkout5 # Automatically pulls the repo running this workflow
-      - name: install Python   # we need python 
-        uses: actions/setup-python@v6   
-        with: 
-         python_version: "3.14"
+    steps:
+      - name: get my code   # we need my repo
+        uses: actions/checkout@v5 # Automatically pulls the repo running this workflow
+      - name: install Python   # we need python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.14"
       - name: install packages # we need YAML , pytest, batfish
-        run: python -m pip install yaml pytest pybatfish
-      - name: waiting for batfish  #we wait for batfish to be connected
-        run: timeout 120 bash -c 'until curl -s localhost:9996 > /dev/null; do sleep 2; done'  
-      - name: Run the tests  # we will use the test_policy 
-        run:  pytest tests/test_policy.py -v
+        run: python -m pip install pyyaml pytest pybatfish
+      - name: waiting for batfish  # we wait for batfish to be connected
+        run: timeout 120 bash -c 'until curl -s localhost:9996 > /dev/null; do sleep 2; done'
+      - name: Run the tests  # we will use the test_policy
+        run: pytest tests/test_policy.py -v
