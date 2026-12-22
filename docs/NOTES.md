@@ -275,8 +275,141 @@ Then we made some tests :
 And that was all for Phase 2. 
 
 
+##PHASE 3 : Planting Security Checks with Batfish
+
+we will be designing the policies and connect everything with batfish to make everything works.
+
+How does batfish operates:
+How it works, in 4 steps:
+
+Read. Your test uploads the configs/ folder (core1.cfg, edge1.cfg). This is called a snapshot.
+
+Parse and model. Batfish understands Arista syntax. It figures out the interfaces, VLANs, IPs, OSPF routes, and ACLs, then builds the routing tables the devices would have.
+
+Ask a question. Your test sends one, like reachability: "starting at core1[Vlan20], can a TCP packet from 10.10.20.0/24 reach 10.10.30.0/24?" The start location matters because Batfish needs to know where the packet enters the network.
+
+Get an answer. Batfish follows the packet hop by hop through routes, VLANs, and ACLs. It returns a table of every flow that makes it through. An empty table means nothing gets through.
+
+think of it as if it's like a map app that knows every road and every locked gate. You ask "can a car get from here to there?" and it tells you, without driving anywhere.
+
+# first: policies.YAML
+
+- first of all we designed the policies file which was made in YAML.
+* we designed it based on the flaws we had in the 2nd phase.
+* we made rules for authorized and non authorized packets, which with the use of batfish it will check the rules.
+* for shadowed ACLs we ask Batfish which ACL lines can never match, and the test fails if any exist.
+* and for configurations that are not allowed to be configured like for example telnet / SNMP community , we made a pattern that python scan for.
+(batfish isn't used here).
+*lastly we mapped all the srcs to their specific SVIs or devices.
+I won't explain it much since the code since the language itself almost plain english.
+
+
+# secondly conftest.py
+
+Before any test runs, copy my configs, connect to Batfish, upload them, and hand the ready connection to every test.
+
+here we made functions for every type of config.
+
+**REPO_ROOT = Path(__file__).resolve().parent.parent**
+
+this finds the project folder , so the code works from ny directory.
+
+**@pytest.fixture(scope="session")
+def bf(tmp_path_factory)**:
+
+every tests will need a ready batfish connection. and without that , we would be copying the same setup code into all 24 tests.
+
+so to solve this : bf gets Batfish ready with my configs once per test run, and every test reuses it
+
+**@pytest.fixture** says: "this function prepares something tests need." The function is named bf, so any test with an argument called bf automatically receives what this function returns. scope="session" means it runs once for the whole test run, then every test reuses it.
+
+
+**snapshot_dir = tmp_path_factory.mktemp("snapshot")
+    shutil.copytree(REPO_ROOT / "configs", snapshot_dir / "configs")**
+
+this makes a temp folder and copies configs/ into it. Batfish wants a folder with a configs subfolder , and copying it never touches the real files.
+
+
+**session = Session(host="localhost")
+    session.set_network("nimbus")
+    session.init_snapshot(str(snapshot_dir), name="baseline", overwrite=True)
+    return session**
+
+**session = Session(host="localhost")** : we connect to the Batfish container on port 9996
+**set_network("nimbus")** picks a project name inside Batfish.
+
+**init_snapshot(...)** uploads the configs, and Batfish parses them. The parse warnings come from here.
+
+**return session** hands the connection to the tests. That session is what your tests call bf.
+
+
+# Thirdly test_policy.py
+
+basically this file reads each rule from the YAML, checks the network against it, and reports pass or fail.
+this file acts as the final judge. it turns every rule in policies.yaml into a pass or fail result.
+We input the rules plus the network model (bf from conftest.py) and the config files.
+it classifies the rules for every line , ex:(Batfish for traffic and ACLs, plain text reading for Telnet and SNMP).
+and at the end it gives the output of PASS if the network follows the rule, FAIL with a message if it doesn't.
 
 
 
+first we loaded the rules :
+
+**from pathlib import Path # read the files
+import pytest  
+import yaml    # so we can read policies.yaml
+from pybatfish.datamodel.flow import HeaderConstraints, PathConstraints
+#batfish's way tp describe a packet and where it starts.**
+
+
+**RULES = yaml.safe_load(open("policy/policies.yaml")) # used for loading the rules from policies.yaml.**
+
+basicallty it opens the YAML file and turns every rule into a dictionary,and rule["id"] gives that rule's id. This is the link between the YAML and the code.
+
+
+**rule_names = []
+for r in RULES:
+    rule_names.append(r["id"])  
+ #used for collecting names.**
+
+it starts with an empty list, goes through each rule, and adds its id.The result is a list like ["NO-GUEST-TO-SERVERS", "NO-USERS-SSH-TO-ROUTERS", ...]. These are only labels, so the test output shows readable names instead of rule0, rule1.
+
+
+**@pytest.mark.parametrize("rule", RULES, ids=rule_names)
+def test_rule_has_fields(rule):
+    assert "id" in rule
+    assert "type" in rule**
+#acts as the first test
+
+**parametrize** means "run this test once for every item in RULES", and each time the argument rule is the next rule. That makes 12 runs from one function.
+**ids=rule_names** gives each run its readable label.
+**The two assert lines** check that every rule has an id and a type. If you forget one when writing a new rule, the test fails and tells you which rule is broken.
+
+There is also other tests that were in the file for every type,they follow the same structure as the first rule but its kind of more specifc.
+
+- test_deny_flow: asks Batfish if blocked traffic can get through. Passes when nothing does.
+- test_allow_flow: same question for traffic that must work. Passes when something gets through.
+- test_config_absent: reads the config text and fails if the bad line is there (SNMP).
+- test_section_setting_absent: same, but only inside one section (Telnet).
+- test_acl_hygiene: asks Batfish for ACL lines that can never match.
+
+<img width="2720" height="2080" alt="nsac_phase3_file_connections" src="https://github.com/user-attachments/assets/2050a49b-0149-413c-836e-e4ae2ab14ba2" />
+
+This visual connects the dots and shows how everything is connected.
+
+### Results
+```
+|          Test                   | Result                         |
+|---------------------------------|--------------------------------|
+| 3.0 Batfish connects            | Passed                         |
+| 3.1 Insecure baseline is caught | 8 failed, 16 passed (expected) |
+| 3.2 Allowed traffic still works | 4 passed                       |
+| 3.3 Failure shows the full path | Passed                         |
+| 3.4 A new bad line is caught    | Done at the end of Phase 4     |
+```
+
+<img width="958" height="459" alt="image" src="https://github.com/user-attachments/assets/7b779bb6-fdd9-4f31-abd5-98149a09ba55" />
+
+<img width="1045" height="241" alt="image" src="https://github.com/user-attachments/assets/f1fdd505-4400-40b3-8046-07b83bb7ed26" />
 
 
