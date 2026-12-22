@@ -412,4 +412,61 @@ This visual connects the dots and shows how everything is connected.
 
 <img width="1045" height="241" alt="image" src="https://github.com/user-attachments/assets/f1fdd505-4400-40b3-8046-07b83bb7ed26" />
 
+## Phase 4 : Fix the Network Through Git
+
+first of all we created a new branch called fix/segmentation
+
+Every fix was an edit to `configs/`, tested with pytest and committed on `fix/segmentation`. No commands were typed on the routers.
+
+```
+|         Problem                 |                     Fix                          |
+|---------------------------------|--------------------------------------------------|
+| P1 Guests reach servers on 5432 | ACL on Vlan20 denies guests to the server subnet |
+| P2 SSH from every subnet        | SSH denied inbound on Vlan10 and Vlan20          |
+| P3 Telnet enabled               | Telnet shut down on core1                        |
+| P4 Default SNMP community       | Removed, SNMP isn't needed                       |
+| P5 Internet reaches db1         | Removed the broad permit to the server subnet    |
+| P6 Shadowed ACL line            | Same fix as P5                                   |
+```
+
+**problem 1: Guest reach servers on port 5432**
+
+we see that there is a configuration problem on the ACL 
+
+<img width="463" height="228" alt="image" src="https://github.com/user-attachments/assets/4da37a6c-8a37-4ac8-af12-80f3faba7578" />
+
+so, a fix to it is by deleting the rule and also applying the rule in the guest vlan. 
+
+<img width="480" height="331" alt="image" src="https://github.com/user-attachments/assets/9719f798-b7e0-4b17-bb78-b2165d1024d4" />
+
+and as you can see these are the fixes. 
+
+
+**Problem 2 : SSH from every subnet**
+
+<img width="725" height="529" alt="image" src="https://github.com/user-attachments/assets/cbbca116-14a2-477e-9d29-9fb4864b807b" />
+
+we created an ACL so that guests and users dont connect. 
+
+**Problem 3 : Telnet enabled**
+
+<img width="506" height="147" alt="image" src="https://github.com/user-attachments/assets/f956c278-7644-4c80-aeee-1e4f653b7e0b" />
+
+the highlighted message shows that the telnet is up. A solution to it is to simply shut it down.
+
+<img width="407" height="180" alt="image" src="https://github.com/user-attachments/assets/ad49ff92-e972-4371-93cf-ff8c1a580e70" />
+
+**Problem 4 : Default SNMP community.**
+
+<img width="576" height="226" alt="image" src="https://github.com/user-attachments/assets/d1019b74-0b57-44d1-9ab1-d892536bc0d3" />
+
+fix: simply shutting it down 
+
+<img width="627" height="210" alt="image" src="https://github.com/user-attachments/assets/1412ddd6-9dd6-4ec2-8006-bab2a574070c" />
+
+**Problem 5: Internet reaches db1 **
+
+
+
+
 
