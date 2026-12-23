@@ -6,6 +6,7 @@ topology:                         # everything about the network goes under here
       kind: arista_ceos           # type of device
       image: ceos:latest          # Docker image i imported
       startup-config: ../configs/core1.cfg   # boot from my saved config in Git
+      mgmt-ipv4: 172.20.20.101
 
     user1:                        # second device: a test host
       kind: linux                 # type: plain Linux box
@@ -60,7 +61,7 @@ topology:                         # everything about the network goes under here
       kind: arista_ceos
       image: ceos:latest
       startup-config: ../configs/edge1.cfg
-
+      mgmt-ipv4: 172.20.20.102
   links:                                  # the cables, which interface matches to what.
     - endpoints: ["core1:eth1", "user1:eth1"]
     - endpoints: ["core1:eth2", "guest1:eth1"]
