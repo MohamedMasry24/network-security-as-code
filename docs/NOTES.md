@@ -429,17 +429,14 @@ Every fix was an edit to `configs/`, tested with pytest and committed on `fix/se
 | P6 Shadowed ACL line            | Same fix as P5                                   |
 ```
 
-**problem 1: Guest reach servers on port 5432**
+**Problem 1: Guests reach the servers**
 
-we see that there is a configuration problem on the ACL 
+Nothing was filtering traffic between the guests and the servers. I created an ACL that denies it and applied it on the guest VLAN.
 
-<img width="463" height="228" alt="image" src="https://github.com/user-attachments/assets/4da37a6c-8a37-4ac8-af12-80f3faba7578" />
+<img width="335" height="88" alt="P1_a_guest_acl" src="https://github.com/user-attachments/assets/1c973ee6-6d74-453f-9ed9-e332b8dd59ce" />
 
-so, a fix to it is by deleting the rule and also applying the rule in the guest vlan. 
+<img width="364" height="100" alt="P1_b_applied_on_vlan20" src="https://github.com/user-attachments/assets/386b8b53-8f16-440c-907b-626092b08b8f" />
 
-<img width="480" height="331" alt="image" src="https://github.com/user-attachments/assets/9719f798-b7e0-4b17-bb78-b2165d1024d4" />
-
-and as you can see these are the fixes. 
 
 
 **Problem 2 : SSH from every subnet**
@@ -447,6 +444,7 @@ and as you can see these are the fixes.
 <img width="725" height="529" alt="image" src="https://github.com/user-attachments/assets/cbbca116-14a2-477e-9d29-9fb4864b807b" />
 
 we created an ACL so that guests and users dont connect. 
+The live lab ignored this ACL for SSH, so I also protected the control plane on both routers.
 
 **Problem 3 : Telnet enabled**
 
@@ -464,7 +462,73 @@ fix: simply shutting it down
 
 <img width="627" height="210" alt="image" src="https://github.com/user-attachments/assets/1412ddd6-9dd6-4ec2-8006-bab2a574070c" />
 
-**Problem 5: Internet reaches db1 **
+**Problems 5 and 6: Internet reaches db1, and a shadowed ACL line**
+
+Line 20 let the internet reach every server. Line 30 was meant to protect db1, but line 20 matched first, so it never ran.
+
+<img width="463" height="228" alt="P5_P6_a_before" src="https://github.com/user-attachments/assets/d3b3319e-9b33-4b5d-a890-6279abb61ce6" />
+
+Deleting line 20 fixed both. The website still works, because line 10 allows it.
+
+<img width="463" height="113" alt="P5_P6_b_after" src="https://github.com/user-attachments/assets/9c3f4924-1f6f-472a-a7b5-55c1b4ec21c9" />
+
+
+After all the problems got patched , we ended up with a test that has 0 problems. 
+----------------------------------------------------------------------------------------
+<img width="1030" height="446" alt="Result_24_passed" src="https://github.com/user-attachments/assets/fd3c9f01-837d-48a7-9b54-2b4538b56397" />
+
+**Why 24 tests for 12 rules?** Each rule is checked twice:
+
+1. **Is the rule written correctly?** It must have an `id` and a `type`. (12 tests)
+2. **Does the network follow it?** (12 tests)
+
+And that was about it for phase 4.
+
+
+## PHASE 5 : Creating a CI gate 
+
+Every pull request into `main` is now tested by GitHub. It starts Batfish on a fresh machine, runs the 24 tests on the configs, and blocks the merge if one fails.
+
+- **Workflow** (`policy-check.yml`): runs the tests and says pass or fail.
+- **Ruleset on `main`**: refuses the merge unless the tests pass. No exceptions.
+
+<img width="826" height="910" alt="6_phase5_actions_24_passed" src="https://github.com/user-attachments/assets/d930b5e3-4055-4a62-b562-28d5c22355da" />
+
+
+| Test | Result |
+|---|---|
+| 5.1 Pull request adding `permit ip any any` | Check failed, merge blocked |
+| 5.2 Failure log | Names both broken rules and shows the path to the database |
+| 5.3 Pull request with a harmless description | Check passed, merge allowed |
+| 5.4 Direct push to `main` | Rejected |
+
+
+**5.1: the insecure change is blocked**
+
+<img width="782" height="639" alt="7_phase5_bad_pr_blocked" src="https://github.com/user-attachments/assets/9883f5b3-4c2f-45fe-809f-f50e59f218ff" />
+
+
+**5.2: the log shows what broke**
+
+<img width="1557" height="823" alt="8_phase5_failure_log" src="https://github.com/user-attachments/assets/42c7f86f-7f37-41aa-b9ab-860e255bf00d" />
+
+**5.3: a safe change goes through**
+
+<img width="1112" height="655" alt="9_phase5_good_pr_passes" src="https://github.com/user-attachments/assets/2fef3804-af57-492b-a534-46985001f563" />
+
+**5.4: nobody can skip the check**
+
+<img width="924" height="325" alt="10_phase5_direct_push_rejected" src="https://github.com/user-attachments/assets/fb64d3d3-c46e-41bc-9d2f-db51d3fbcef0" />
+
+
+**Limit:** the tests check security rules, not spelling, so someone still has to read each change.
+
+**Why: what real outage or breach would this have stopped?**
+
+Ans :
+**Outage:** an ACL that's too strict cuts customers off from the website.
+**Exposed database:** a "temporary" firewall rule opens it to the internet and gets forgotten.
+
 
 
 
