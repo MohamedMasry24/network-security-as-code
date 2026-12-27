@@ -14,7 +14,7 @@ password = os.environ["NSAC_PASSWORD"]
 # save a copy of what the device runs now
 def backup(name, router):
     config = router.send_command("show running-config")
-    time = datetime.now().strftime("%Y-%m-%d_%H-%M")
+    time = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
     filename = f"backups/{name}_{time}.cfg"
     open(filename, "w").write(config)
     print("backup saved:", filename)
@@ -42,10 +42,17 @@ def deploy(name, router):
 
 # visit each device
 for name, ip in routers.items():
-    router = ConnectHandler(device_type="arista_eos", host=ip, username=username, password=password)
+    try:
+        router = ConnectHandler(device_type="arista_eos", host=ip, username=username, password=password)
+    except Exception as error:
+        print("could not log in to", name, error)
+        sys.exit(1)
+
     router.enable()
     backup(name, router)
     show_diff(name, router)
     if "--dry-run" not in sys.argv:
         deploy(name, router)
+        print("still different after the deploy:")
+        show_diff(name, router)
     router.disconnect()
