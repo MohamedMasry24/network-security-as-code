@@ -2,7 +2,8 @@
 
 **Blocks insecure network changes before they reach a device, and catches the ones made by hand.**
 
-![A pull request that opens the firewall is blocked by the policy check](docs/images/blocked-pr.png)
+<img width="654" height="217" alt="blocked-pr" src="https://github.com/user-attachments/assets/d9a7ce4d-0d6b-4a2e-8e31-d7dccf3877c1" />
+
 
 *This pull request added `permit ip any any` to the internet firewall. The check failed, so it can't be merged.*
 
@@ -12,7 +13,7 @@ In many networks, engineers change routers and switches by hand. One wrong line 
 
 This project treats the network like software. Every config lives in Git, every change is tested against security rules, and the devices are compared with Git every 5 minutes.
 
-**Demo video:** coming soon
+
 
 ## How it works
 
@@ -66,7 +67,8 @@ Four of the rules check that good traffic **still works**, like customers reachi
 
 ### Catching a change made by hand
 
-![The drift log shows edge1 no longer matches Git](docs/images/drift-alert.png)
+<img width="720" height="148" alt="drift-alert" src="https://github.com/user-attachments/assets/86c105d5-6214-4009-b922-95dc56da5bbe" />
+
 
 *I opened the firewall directly on the router. The next scheduled check found the exact line, and `drift.py --fix` removed it.*
 
