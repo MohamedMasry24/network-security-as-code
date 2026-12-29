@@ -20,7 +20,7 @@ This project treats the network like software. Every config lives in Git, every 
 ```mermaid
 flowchart TD
     A[Edit a config] --> B[Pull request]
-    B --> C{Batfish checks<br/>12 security rules}
+    B --> C{Batfish checks<br/>13 security rules}
     C -- unsafe --> D[Merge blocked]
     C -- safe --> E[Merge to main]
     E --> F[deploy.py<br/>backup, diff, deploy]
